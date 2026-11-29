@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-11-28T02:20:49+00:00",
+  "run_at": "2026-11-29T00:54:27+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 19,
+  "new_videos": 5,
+  "new_posts": 17,
   "new_places": 2,
   "skipped": 12,
   "errors": [
-    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 1577, column 89"
+    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 2790, column 89"
   ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -82,8 +82,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 11935,
-      "latest": "2026-11-28"
+      "contents": 11954,
+      "latest": "2026-11-29"
     },
     "劉先生出一張嘴": {
       "contents": 128,
@@ -142,8 +142,8 @@
       "latest": "2025-12-09"
     },
     "高雄美食地圖": {
-      "contents": 3266,
-      "latest": "2026-11-14"
+      "contents": 3268,
+      "latest": "2026-11-28"
     },
     "黑糖兄妹食樂主義": {
       "contents": 478,
@@ -166,11 +166,11 @@
       "latest": "2026-11-24"
     },
     "Nash，神之領域": {
-      "contents": 6565,
+      "contents": 6568,
       "latest": "2026-11-28"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4158,
+      "contents": 4162,
       "latest": "2026-11-28"
     },
     "大食女 in Wonderland": {
@@ -210,7 +210,7 @@
   "history_posts": 0,
   "history_remaining": 0,
   "geo_used": 800,
-  "geo_deferred": 3,
-  "geo_pending": 16920,
+  "geo_deferred": 0,
+  "geo_pending": 16454,
   "tgos_used": 0
 }
