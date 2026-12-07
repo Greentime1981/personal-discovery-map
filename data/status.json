@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-06T01:20:15+00:00",
+  "run_at": "2026-12-07T01:34:23+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 17,
-  "new_places": 11,
-  "skipped": 10,
+  "new_videos": 8,
+  "new_posts": 22,
+  "new_places": 6,
+  "skipped": 16,
   "errors": [
-    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 651, column 89"
+    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 2078, column 89"
   ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -34,8 +34,8 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2685,
-      "latest": "2026-12-03"
+      "contents": 2686,
+      "latest": "2026-12-06"
     },
     "丹尼旅遊食記": {
       "contents": 1,
@@ -82,8 +82,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12036,
-      "latest": "2026-12-05"
+      "contents": 12045,
+      "latest": "2026-12-06"
     },
     "劉先生出一張嘴": {
       "contents": 128,
@@ -154,7 +154,7 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 117,
+      "contents": 118,
       "latest": "2026-12-06"
     },
     "1000cc美食頻道": {
@@ -166,12 +166,12 @@
       "latest": "2026-12-03"
     },
     "Nash，神之領域": {
-      "contents": 6596,
-      "latest": "2026-12-05"
+      "contents": 6599,
+      "latest": "2026-12-06"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4192,
-      "latest": "2026-12-05"
+      "contents": 4201,
+      "latest": "2026-12-06"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -198,8 +198,8 @@
       "latest": "2026-10-29"
     },
     "冰淇淋貓的軟爛生活": {
-      "contents": 909,
-      "latest": "2026-12-04"
+      "contents": 910,
+      "latest": "2026-12-06"
     },
     "朱寶妮美食隨筆": {
       "contents": 626,
@@ -210,7 +210,7 @@
   "history_posts": 0,
   "history_remaining": 0,
   "geo_used": 800,
-  "geo_deferred": 2,
-  "geo_pending": 13291,
+  "geo_deferred": 0,
+  "geo_pending": 12703,
   "tgos_used": 0
 }
