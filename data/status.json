@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-08T06:36:17+00:00",
+  "run_at": "2026-12-09T04:25:19+00:00",
   "runner": "github",
-  "new_videos": 5,
-  "new_posts": 26,
-  "new_places": 24,
+  "new_videos": 4,
+  "new_posts": 24,
+  "new_places": 14,
   "skipped": 14,
   "errors": [
-    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 3378, column 89"
+    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 5590, column 89"
   ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -34,8 +34,8 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2687,
-      "latest": "2026-12-07"
+      "contents": 2688,
+      "latest": "2026-12-08"
     },
     "丹尼旅遊食記": {
       "contents": 1,
@@ -82,8 +82,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12061,
-      "latest": "2026-12-08"
+      "contents": 12073,
+      "latest": "2026-12-09"
     },
     "劉先生出一張嘴": {
       "contents": 129,
@@ -94,8 +94,8 @@
       "latest": "2026-12-05"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6264,
-      "latest": "2026-12-07"
+      "contents": 6265,
+      "latest": "2026-12-08"
     },
     "瑋瑋＊美食萬歲": {
       "contents": 3471,
@@ -142,8 +142,8 @@
       "latest": "2025-12-09"
     },
     "高雄美食地圖": {
-      "contents": 3276,
-      "latest": "2026-12-04"
+      "contents": 3279,
+      "latest": "2026-12-08"
     },
     "黑糖兄妹食樂主義": {
       "contents": 478,
@@ -154,8 +154,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 146,
-      "latest": "2026-12-08"
+      "contents": 163,
+      "latest": "2026-12-09"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -166,11 +166,11 @@
       "latest": "2026-12-03"
     },
     "Nash，神之領域": {
-      "contents": 6604,
-      "latest": "2026-12-08"
+      "contents": 6608,
+      "latest": "2026-12-09"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4206,
+      "contents": 4208,
       "latest": "2026-12-08"
     },
     "大食女 in Wonderland": {
@@ -198,8 +198,8 @@
       "latest": "2026-10-29"
     },
     "冰淇淋貓的軟爛生活": {
-      "contents": 910,
-      "latest": "2026-12-06"
+      "contents": 912,
+      "latest": "2026-12-08"
     },
     "朱寶妮美食隨筆": {
       "contents": 626,
@@ -211,6 +211,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 12126,
+  "geo_pending": 11505,
   "tgos_used": 0
 }
