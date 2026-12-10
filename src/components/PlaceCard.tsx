@@ -43,6 +43,7 @@ export default function PlaceCard(props: Props) {
       <dl>
         <dt>分類</dt>
         <dd>{cat ? `${cat.icon} ${cat.label}` : NA}</dd>
+        {p.latest_recommended_at && (<><dt>最近推薦</dt><dd>{p.latest_recommended_at.slice(0, 4)} 年</dd></>)}
         <dt>地址</dt>
         <dd>{p.address || NA}</dd>
         <dt>距離</dt>

@@ -16,7 +16,6 @@ export const DEFAULT_CENTER = { lat: 25.0478, lng: 121.517, label: '台北車站
 export const CATEGORY_META: Record<Category, { label: string; icon: string; color: string }> = {
   food: { label: '美食', icon: '🍜', color: '#e8710a' },
   family: { label: '親子', icon: '🧸', color: '#188038' },
-  date: { label: '約會', icon: '💗', color: '#d01884' },
   attraction: { label: '景點', icon: '📍', color: '#1a73e8' },
 };
 

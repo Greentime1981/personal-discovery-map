@@ -50,14 +50,14 @@ async function getJson<T>(name: string, fallback: T): Promise<T> {
 }
 
 // 精簡格式（scripts/build_app_data.py 產生）→ App 內部格式
-interface LitePlace { i: string; n: string; c: Category; y: string; d: string; a: string; la: number | null; lo: number | null; k: number; g?: 'house' | 'street' | 'poi'; pr?: string; sm?: 1 }
+interface LitePlace { i: string; n: string; c: Category; y: string; d: string; a: string; la: number | null; lo: number | null; k: number; g?: 'house' | 'street' | 'poi'; pr?: string; sm?: 1; lr?: string }
 interface LiteContent { i: string; p: string; t: string; s: string; ti: string; u: string; d: string; su?: string; q?: number }
 
 const toPlace = (r: LitePlace): Place => ({
   place_id: r.i, name: r.n, category: r.c, city: r.y, district: r.d, address: r.a,
   latitude: r.la, longitude: r.lo, price_range: r.pr ?? null, description: '', sources: [],
   created_at: '', updated_at: '', last_verified_at: '', confidence_score: null,
-  geo_precision: r.g === 'poi' ? 'street' : r.g ?? null, sample: r.sm === 1, source_count: r.k,
+  geo_precision: r.g === 'poi' ? 'street' : r.g ?? null, sample: r.sm === 1, source_count: r.k, latest_recommended_at: r.lr,
 });
 
 const toContent = (r: LiteContent): Content => ({

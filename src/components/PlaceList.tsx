@@ -36,6 +36,7 @@ const PlaceRow = memo(function PlaceRow({ row, fav, vis, sel, onSelect }: { row:
             {m?.label} · {formatDistance(distance)}
             {sourceCount > 0 ? ` · ${sourceCount} 個來源推薦` : ''}
             {p.district ? ` · ${p.district}` : ''}
+            {p.latest_recommended_at ? ` · ${p.latest_recommended_at.slice(0, 4)} 推薦` : ''}
           </small>
         </span>
       </button>
