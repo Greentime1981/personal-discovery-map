@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-09T04:25:19+00:00",
+  "run_at": "2026-12-10T08:39:23+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 24,
-  "new_places": 14,
-  "skipped": 14,
+  "new_videos": 5,
+  "new_posts": 27,
+  "new_places": 16,
+  "skipped": 16,
   "errors": [
-    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 5590, column 89"
+    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 6236, column 89"
   ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -34,8 +34,8 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2688,
-      "latest": "2026-12-08"
+      "contents": 2689,
+      "latest": "2026-12-09"
     },
     "丹尼旅遊食記": {
       "contents": 1,
@@ -82,24 +82,24 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12073,
-      "latest": "2026-12-09"
+      "contents": 12086,
+      "latest": "2026-12-10"
     },
     "劉先生出一張嘴": {
       "contents": 129,
       "latest": "2026-12-07"
     },
     "PEKO の Simple Life": {
-      "contents": 3595,
-      "latest": "2026-12-05"
+      "contents": 3598,
+      "latest": "2026-12-10"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6265,
-      "latest": "2026-12-08"
+      "contents": 6266,
+      "latest": "2026-12-09"
     },
     "瑋瑋＊美食萬歲": {
-      "contents": 3471,
-      "latest": "2026-12-05"
+      "contents": 3473,
+      "latest": "2026-12-08"
     },
     "霸子。食樂拼圖": {
       "contents": 5,
@@ -154,24 +154,24 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 163,
-      "latest": "2026-12-09"
+      "contents": 180,
+      "latest": "2026-12-10"
     },
     "1000cc美食頻道": {
       "contents": 28,
       "latest": "2025-07-07"
     },
     "周花花，甲飽沒": {
-      "contents": 4311,
-      "latest": "2026-12-03"
-    },
-    "Nash，神之領域": {
-      "contents": 6608,
+      "contents": 4313,
       "latest": "2026-12-09"
     },
+    "Nash，神之領域": {
+      "contents": 6612,
+      "latest": "2026-12-10"
+    },
     "布雷克的出走旅行視界": {
-      "contents": 4208,
-      "latest": "2026-12-08"
+      "contents": 4211,
+      "latest": "2026-12-10"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -190,8 +190,8 @@
       "latest": "2026-12-05"
     },
     "冠軍媽咪二個寶": {
-      "contents": 397,
-      "latest": "2026-12-04"
+      "contents": 398,
+      "latest": "2026-12-09"
     },
     "Yuki's Life": {
       "contents": 3049,
@@ -211,6 +211,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 11505,
+  "geo_pending": 10922,
   "tgos_used": 0
 }
