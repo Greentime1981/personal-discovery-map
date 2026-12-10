@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-CATEGORIES = {"food", "family", "attraction"}
+CATEGORIES = {"food", "family", "attraction", "date"}  # date 為舊分類，build_app_data 建置時改歸景點/美食
 AWARD_TYPES = {"michelin_1", "michelin_2", "michelin_3", "bib_gourmand", "taiwan_500"}
 
 
