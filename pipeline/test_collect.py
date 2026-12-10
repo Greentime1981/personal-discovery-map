@@ -1,7 +1,7 @@
 """cd pipeline && python -m unittest test_collect.py"""
 import unittest
 
-from collect import merge_duplicates
+from collect import merge_duplicates, parse_xml
 
 
 def place(pid, name, lat, lng, sources=(), created="2026-01-01", address=""):
@@ -34,6 +34,24 @@ class MergeDuplicates(unittest.TestCase):
     def test_different_names_same_spot(self):  # 同一棟百貨的不同店
         places = [place("pl-a", "甲餐廳", 25.0, 121.5), place("pl-b", "乙咖啡", 25.0, 121.5)]
         self.assertEqual(merge_duplicates(places, []), 0)
+
+
+class ParseXml(unittest.TestCase):
+    def test_valid_xml_unchanged(self):
+        root = parse_xml("<rss><channel><title>A &amp; B</title></channel></rss>".encode())
+        self.assertEqual(root.findtext("./channel/title"), "A & B")
+
+    def test_repairs_bare_ampersand_and_html_entity(self):
+        root = parse_xml("<rss><channel><title>魚 & 肉&nbsp;湯</title></channel></rss>".encode())
+        self.assertIn("魚 & 肉", root.findtext("./channel/title"))
+
+    def test_repairs_control_char_and_invalid_utf8(self):
+        data = b"<rss><channel><title>a\x0bb\xff\xfec</title></channel></rss>"
+        self.assertEqual(parse_xml(data).findtext("./channel/title"), "ab\ufffd\ufffdc")
+
+    def test_repairs_stray_less_than(self):
+        root = parse_xml("<rss><channel><title>價格 < 100</title></channel></rss>".encode())
+        self.assertEqual(root.findtext("./channel/title"), "價格 < 100")
 
 
 if __name__ == "__main__":

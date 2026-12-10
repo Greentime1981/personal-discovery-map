@@ -1,4 +1,4 @@
-export type Category = 'food' | 'family' | 'date' | 'attraction';
+export type Category = 'food' | 'family' | 'attraction';
 
 export interface Place {
   place_id: string;
@@ -19,6 +19,7 @@ export interface Place {
   sample?: boolean; // 範例資料，非已驗證推薦
   geo_precision?: 'house' | 'street' | null; // 座標精度：門牌 / 路段概略
   source_count?: number; // 有幾個不同來源推薦（App 精簡資料提供）
+  latest_recommended_at?: string; // 最近一次被推薦的日期 YYYY-MM-DD（App 精簡資料提供）
 }
 
 export interface Content {

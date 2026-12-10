@@ -109,11 +109,47 @@ def short_hash(s: str) -> str:
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
 
 
+def parse_xml(data: bytes):
+    """解析 RSS / sitemap XML；來源偶有壞字元時，修復後再試，避免整份 feed 被一篇舊文卡住。
+
+    嚴格解析成功就直接用；失敗才做最小修復：無效 UTF-8 位元組、XML 不允許的
+    控制字元、未跳脫的 &（含 &nbsp; 這類 HTML entity），以及錯誤位置上的
+    單一壞字元（< / & 改跳脫，其餘移除），最多修 50 處，修不好照樣拋錯。
+    """
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError:
+        pass
+    text = data.decode("utf-8", "replace")
+    text = re.sub(r'(<\?xml[^>]*?)\sencoding=["\'][^"\']*["\']',
+                  r'\1 encoding="UTF-8"', text, count=1, flags=re.I)
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffe\uffff]", "", text)
+    text = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", text)
+    for _ in range(50):
+        try:
+            return ET.fromstring(text.encode("utf-8"))
+        except ET.ParseError as e:
+            line, col = e.position
+            lines = text.splitlines(True)
+            if not 1 <= line <= len(lines):
+                raise
+            offset = sum(len(x) for x in lines[:line - 1]) + col
+            # 未跳脫的 < / &，錯誤位置會落在它後一個字元，先檢查前一個字元
+            if 0 < offset <= len(text) and text[offset - 1] in "<&":
+                offset -= 1
+            if offset >= len(text):
+                raise
+            ch = text[offset]
+            repl = {"<": "&lt;", "&": "&amp;"}.get(ch, "")
+            text = text[:offset] + repl + text[offset + 1:]
+    return ET.fromstring(text.encode("utf-8"))  # 修復次數用完仍失敗就拋錯
+
+
 def fetch_feed(url: str) -> list[dict]:
     """讀 RSS。只在記憶體中解析文字找地址，不儲存全文與圖片。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+        root = parse_xml(r.read())
     out = []
     for it in root.findall("./channel/item"):
         enc = it.find("{http://purl.org/rss/1.0/modules/content/}encoded")
@@ -184,7 +220,7 @@ def discover_all_posts(site: str) -> list[str]:
     base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(site))
     for idx in ("/sitemap_index.xml", "/wp-sitemap.xml", "/sitemap.xml"):
         try:
-            root = ET.fromstring(_get(base + idx))
+            root = parse_xml(_get(base + idx))
         except Exception:
             continue
         subs = [e.findtext(SM_NS + "loc") for e in root.findall(SM_NS + "sitemap")]
@@ -196,7 +232,7 @@ def discover_all_posts(site: str) -> list[str]:
         rows = []
         for sm in post_maps:
             try:
-                r2 = ET.fromstring(_get(sm))
+                r2 = parse_xml(_get(sm))
             except Exception:
                 continue
             for u in r2.findall(SM_NS + "url"):
@@ -211,7 +247,7 @@ def discover_all_posts(site: str) -> list[str]:
     for i in range(1, 200):
         url = f"{base}/post-sitemap{'' if i == 1 else i}.xml"
         try:
-            r2 = ET.fromstring(_get(url))
+            r2 = parse_xml(_get(url))
         except Exception:
             break
         for u in r2.findall(SM_NS + "url"):
@@ -226,7 +262,7 @@ def fetch_sitemap(url: str) -> list[dict]:
     """部落格關閉 RSS 時，改從文章 sitemap 取得最新文章連結（標題在讀文章時取得）。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+        root = parse_xml(r.read())
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     rows = [(u.findtext(ns + "lastmod") or "", u.findtext(ns + "loc") or "") for u in root.findall(ns + "url")]
     rows = sorted([r for r in rows if r[1]], reverse=True)[:SITEMAP_LIMIT]
@@ -506,6 +542,8 @@ def main():
     content_ids = {c["content_id"] for c in contents}
 
     def new_place(name, address, category, loc, city="", district="", id_key=None):
+        if category not in ("food", "family", "attraction"):  # 已刪除的分類一律改歸美食
+            category = "food"
         if not city:
             city, district = split_admin(address)
         # 以地址（沒有地址時用店名＋縣市）產生固定 ID：重建資料時 ID 不變，個人收藏不會失效
@@ -761,7 +799,11 @@ def main():
 
     # ---- 補查座標：之前因額度留到下次的地址（已確認查不到的會直接略過，不重複查）----
     filled = 0
-    for p in places:
+    # 待補座標優先序：推薦來源越多的地點先補（額度有限時先讓熱門地點上地圖）
+    _src_n = {}
+    for c in contents:
+        _src_n.setdefault(c["place_id"], set()).add(c["source_name"])
+    for p in sorted(places, key=lambda p: -len(_src_n.get(p["place_id"], ()))):
         if p.get("latitude") is None and p.get("address") and "號" in p["address"] and (
                 geo.used < geo.budget or (geo.TGOS_ID and geo.tgos_used < geo.tgos_budget)):
             try:
@@ -789,7 +831,7 @@ def main():
             "summary": note, "original_sequence": None})
         if p["name"] != m["name"]:
             index.rename(p, m["name"])  # 以手動填寫的店名為準
-        if m.get("category"):
+        if m.get("category") in ("food", "family", "attraction"):
             p["category"] = m["category"]
     for f in manual.get("fixes", []):
         k = key_addr(normalize(f.get("address", "")))

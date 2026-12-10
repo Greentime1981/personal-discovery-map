@@ -38,12 +38,19 @@ def main() -> None:
         p["city"] = normalize_city(p.get("city") or "")
     city_of = {p["place_id"]: p["city"] for p in places}
     src_count: dict[str, set] = {}
+    latest: dict[str, str] = {}
     for c in contents:
         src_count.setdefault(c["place_id"], set()).add(c["source_name"])
+        d = (c.get("published_at") or "")[:10]
+        if d and d > latest.get(c["place_id"], ""):
+            latest[c["place_id"]] = d
 
     lite = []
     for p in places:
-        r = {"i": p["place_id"], "n": p["name"], "c": p["category"], "y": p.get("city") or "", "d": p.get("district") or "",
+        cat = p["category"]
+        if cat == "date":  # 舊分類已刪除：舊資料依名稱改歸景點，無法判斷歸美食
+            cat = "attraction" if any(k in p["name"] for k in ("步道", "碼頭", "園區", "公園", "老街", "夜市", "博物館", "觀景", "塔", "寺", "廟")) else "food"
+        r = {"i": p["place_id"], "n": p["name"], "c": cat, "y": p.get("city") or "", "d": p.get("district") or "",
              "a": p.get("address") or "", "la": p.get("latitude"), "lo": p.get("longitude"),
              "k": len(src_count.get(p["place_id"], ()))}
         if p.get("geo_precision"):
@@ -52,6 +59,8 @@ def main() -> None:
             r["pr"] = p["price_range"]
         if p.get("sample"):
             r["sm"] = 1
+        if latest.get(p["place_id"]):
+            r["lr"] = latest[p["place_id"]]  # 最近推薦日期（新鮮度排序用）
         lite.append(r)
     dump(OUT / "places.json", lite)
 

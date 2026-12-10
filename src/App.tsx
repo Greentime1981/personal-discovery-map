@@ -16,7 +16,7 @@ import type { Category, Content, Destination, LatLng, Place } from './types';
 
 type Mode = 'destination' | 'trip' | 'blogger' | 'guide';
 type Filter = 'all' | Category | 'favorites';
-type Sort = 'distance' | 'sources' | 'category';
+type Sort = 'distance' | 'sources' | 'category' | 'fresh';
 
 const MODES: { id: Mode; label: string }[] = [
   { id: 'destination', label: '目的地探索' },
@@ -34,6 +34,7 @@ export default function App() {
   const [customRadius, setCustomRadius] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('distance');
+  const [keyword, setKeyword] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [view, setView] = useState<'map' | 'list'>('map');
   const [mode, setMode] = useState<Mode>('destination');
@@ -110,6 +111,8 @@ export default function App() {
     for (const p of data.places) {
       if (p.latitude == null || p.longitude == null) continue; // 座標未確認的不上地圖
       if (filter === 'favorites' ? !user.data.favorites.includes(p.place_id) : filter !== 'all' && p.category !== filter) continue;
+      const kw = keyword.trim();
+      if (kw && !`${p.name} ${p.address} ${p.city}${p.district} ${CATEGORY_META[p.category]?.label ?? ''}`.includes(kw)) continue;
       const d = distanceKm(center, { lat: p.latitude, lng: p.longitude });
       if (d > radius) continue;
       const sourceCount = p.source_count ?? 0;
@@ -121,10 +124,12 @@ export default function App() {
         ? b.sourceCount - a.sourceCount || a.distance - b.distance
         : sort === 'category'
           ? order.indexOf(a.place.category) - order.indexOf(b.place.category) || a.distance - b.distance
-          : a.distance - b.distance,
+          : sort === 'fresh'
+            ? (b.place.latest_recommended_at ?? '').localeCompare(a.place.latest_recommended_at ?? '') || a.distance - b.distance
+            : a.distance - b.distance,
     );
     return out;
-  }, [data, filter, center, radius, sort, user.data.favorites]);
+  }, [data, filter, center, radius, sort, keyword, user.data.favorites]);
 
   // ---- 部落客攻略 ----
   const placeById = useMemo(() => new Map((data?.places ?? []).map((p) => [p.place_id, p])), [data]);
@@ -251,12 +256,21 @@ export default function App() {
                   aria-label="自訂範圍（公里）" className="num"
                 />
               )}
+              <input
+                type="search" value={keyword} onChange={(e) => setKeyword(e.target.value)}
+                placeholder="搜店名／料理／地址" aria-label="關鍵字搜尋附近地點" className="kw"
+              />
+              <button className="link" disabled={!rows.length}
+                onClick={() => { const r = rows[Math.floor(Math.random() * rows.length)]; if (r) select(r.place.place_id); }}>
+                🎲 隨機抽一家
+              </button>
               <label>
                 排序
                 <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                   <option value="distance">距離</option>
                   <option value="sources">推薦來源數</option>
                   <option value="category">分類</option>
+                  <option value="fresh">最新推薦</option>
                 </select>
               </label>
             </div>
