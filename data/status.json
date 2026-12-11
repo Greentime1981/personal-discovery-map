@@ -1,13 +1,11 @@
 {
-  "run_at": "2026-12-10T08:39:23+00:00",
+  "run_at": "2026-12-11T09:54:20+00:00",
   "runner": "github",
-  "new_videos": 5,
-  "new_posts": 27,
-  "new_places": 16,
-  "skipped": 16,
-  "errors": [
-    "跟著領隊sky玩：RSS / sitemap 讀取失敗 not well-formed (invalid token): line 6236, column 89"
-  ],
+  "new_videos": 7,
+  "new_posts": 29,
+  "new_places": 19,
+  "skipped": 23,
+  "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
       "contents": 7,
@@ -42,16 +40,16 @@
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3498,
-      "latest": "2026-12-04"
+      "contents": 3507,
+      "latest": "2026-12-10"
     },
     "Jason's Life": {
       "contents": 1498,
       "latest": "2026-12-03"
     },
     "跟著領隊sky玩": {
-      "contents": 7126,
-      "latest": "2026-12-02"
+      "contents": 7130,
+      "latest": "2026-12-08"
     },
     "Mimi韓の旅遊指南": {
       "contents": 16,
@@ -82,8 +80,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12086,
-      "latest": "2026-12-10"
+      "contents": 12099,
+      "latest": "2026-12-11"
     },
     "劉先生出一張嘴": {
       "contents": 129,
@@ -154,7 +152,7 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 180,
+      "contents": 185,
       "latest": "2026-12-10"
     },
     "1000cc美食頻道": {
@@ -166,11 +164,11 @@
       "latest": "2026-12-09"
     },
     "Nash，神之領域": {
-      "contents": 6612,
-      "latest": "2026-12-10"
+      "contents": 6616,
+      "latest": "2026-12-11"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4211,
+      "contents": 4216,
       "latest": "2026-12-10"
     },
     "大食女 in Wonderland": {
@@ -186,12 +184,12 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 902,
-      "latest": "2026-12-05"
+      "contents": 909,
+      "latest": "2026-12-11"
     },
     "冠軍媽咪二個寶": {
-      "contents": 398,
-      "latest": "2026-12-09"
+      "contents": 399,
+      "latest": "2026-12-11"
     },
     "Yuki's Life": {
       "contents": 3049,
@@ -211,6 +209,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 10922,
+  "geo_pending": 10474,
   "tgos_used": 0
 }
