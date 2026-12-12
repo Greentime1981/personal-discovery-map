@@ -1,15 +1,15 @@
 {
-  "run_at": "2026-12-11T09:54:20+00:00",
+  "run_at": "2026-12-12T10:21:19+00:00",
   "runner": "github",
   "new_videos": 7,
-  "new_posts": 29,
-  "new_places": 19,
-  "skipped": 23,
+  "new_posts": 25,
+  "new_places": 27,
+  "skipped": 18,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
-      "contents": 7,
-      "latest": "2026-11-07"
+      "contents": 8,
+      "latest": "2026-12-12"
     },
     "痛風老饕易胖體質": {
       "contents": 1070,
@@ -40,16 +40,16 @@
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3507,
-      "latest": "2026-12-10"
+      "contents": 3508,
+      "latest": "2026-12-11"
     },
     "Jason's Life": {
       "contents": 1498,
       "latest": "2026-12-03"
     },
     "跟著領隊sky玩": {
-      "contents": 7130,
-      "latest": "2026-12-08"
+      "contents": 7131,
+      "latest": "2026-12-11"
     },
     "Mimi韓の旅遊指南": {
       "contents": 16,
@@ -80,8 +80,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12099,
-      "latest": "2026-12-11"
+      "contents": 12115,
+      "latest": "2026-12-12"
     },
     "劉先生出一張嘴": {
       "contents": 129,
@@ -92,8 +92,8 @@
       "latest": "2026-12-10"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6266,
-      "latest": "2026-12-09"
+      "contents": 6268,
+      "latest": "2026-12-12"
     },
     "瑋瑋＊美食萬歲": {
       "contents": 3473,
@@ -152,8 +152,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 185,
-      "latest": "2026-12-10"
+      "contents": 212,
+      "latest": "2026-12-12"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +164,12 @@
       "latest": "2026-12-09"
     },
     "Nash，神之領域": {
-      "contents": 6616,
-      "latest": "2026-12-11"
+      "contents": 6618,
+      "latest": "2026-12-12"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4216,
-      "latest": "2026-12-10"
+      "contents": 4222,
+      "latest": "2026-12-11"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -184,8 +184,8 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 909,
-      "latest": "2026-12-11"
+      "contents": 910,
+      "latest": "2026-12-12"
     },
     "冠軍媽咪二個寶": {
       "contents": 399,
@@ -209,6 +209,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 10474,
+  "geo_pending": 9870,
   "tgos_used": 0
 }
