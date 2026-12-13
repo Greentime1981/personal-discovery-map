@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-12T10:21:19+00:00",
+  "run_at": "2026-12-13T08:18:06+00:00",
   "runner": "github",
-  "new_videos": 7,
-  "new_posts": 25,
-  "new_places": 27,
-  "skipped": 18,
+  "new_videos": 3,
+  "new_posts": 23,
+  "new_places": 15,
+  "skipped": 14,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -80,19 +80,19 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12115,
-      "latest": "2026-12-12"
+      "contents": 12126,
+      "latest": "2026-12-13"
     },
     "劉先生出一張嘴": {
       "contents": 129,
       "latest": "2026-12-07"
     },
     "PEKO の Simple Life": {
-      "contents": 3598,
-      "latest": "2026-12-10"
+      "contents": 3599,
+      "latest": "2026-12-13"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6268,
+      "contents": 6269,
       "latest": "2026-12-12"
     },
     "瑋瑋＊美食萬歲": {
@@ -140,8 +140,8 @@
       "latest": "2025-12-09"
     },
     "高雄美食地圖": {
-      "contents": 3279,
-      "latest": "2026-12-08"
+      "contents": 3280,
+      "latest": "2026-12-12"
     },
     "黑糖兄妹食樂主義": {
       "contents": 478,
@@ -152,8 +152,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 212,
-      "latest": "2026-12-12"
+      "contents": 225,
+      "latest": "2026-12-13"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +164,12 @@
       "latest": "2026-12-09"
     },
     "Nash，神之領域": {
-      "contents": 6618,
-      "latest": "2026-12-12"
+      "contents": 6622,
+      "latest": "2026-12-13"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4222,
-      "latest": "2026-12-11"
+      "contents": 4227,
+      "latest": "2026-12-12"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -209,6 +209,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 9870,
+  "geo_pending": 9248,
   "tgos_used": 0
 }
