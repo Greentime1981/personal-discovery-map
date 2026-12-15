@@ -1,11 +1,13 @@
 {
-  "run_at": "2026-12-14T08:48:56+00:00",
+  "run_at": "2026-12-15T14:52:13+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 22,
-  "new_places": 5,
-  "skipped": 15,
-  "errors": [],
+  "new_videos": 5,
+  "new_posts": 29,
+  "new_places": 17,
+  "skipped": 16,
+  "errors": [
+    "地理編碼失敗 新北市貢寮區福隆里東興街102號：HTTP Error 503: first byte timeout"
+  ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
       "contents": 8,
@@ -32,8 +34,8 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2689,
-      "latest": "2026-12-09"
+      "contents": 2691,
+      "latest": "2026-12-15"
     },
     "丹尼旅遊食記": {
       "contents": 1,
@@ -80,8 +82,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12147,
-      "latest": "2026-12-14"
+      "contents": 12163,
+      "latest": "2026-12-15"
     },
     "劉先生出一張嘴": {
       "contents": 129,
@@ -92,12 +94,12 @@
       "latest": "2026-12-14"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6269,
-      "latest": "2026-12-12"
+      "contents": 6271,
+      "latest": "2026-12-14"
     },
     "瑋瑋＊美食萬歲": {
-      "contents": 3473,
-      "latest": "2026-12-08"
+      "contents": 3475,
+      "latest": "2026-12-15"
     },
     "霸子。食樂拼圖": {
       "contents": 5,
@@ -152,24 +154,24 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 226,
-      "latest": "2026-12-13"
+      "contents": 239,
+      "latest": "2026-12-15"
     },
     "1000cc美食頻道": {
       "contents": 28,
       "latest": "2025-07-07"
     },
     "周花花，甲飽沒": {
-      "contents": 4314,
-      "latest": "2026-12-13"
+      "contents": 4316,
+      "latest": "2026-12-15"
     },
     "Nash，神之領域": {
-      "contents": 6625,
-      "latest": "2026-12-14"
+      "contents": 6630,
+      "latest": "2026-12-15"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4230,
-      "latest": "2026-12-13"
+      "contents": 4235,
+      "latest": "2026-12-15"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -184,12 +186,12 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 911,
-      "latest": "2026-12-13"
+      "contents": 912,
+      "latest": "2026-12-15"
     },
     "冠軍媽咪二個寶": {
-      "contents": 399,
-      "latest": "2026-12-11"
+      "contents": 400,
+      "latest": "2026-12-15"
     },
     "Yuki's Life": {
       "contents": 3049,
@@ -209,6 +211,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 8633,
+  "geo_pending": 7989,
   "tgos_used": 0
 }
