@@ -1,13 +1,11 @@
 {
-  "run_at": "2026-12-15T14:52:13+00:00",
+  "run_at": "2026-12-16T09:01:31+00:00",
   "runner": "github",
-  "new_videos": 5,
-  "new_posts": 29,
-  "new_places": 17,
-  "skipped": 16,
-  "errors": [
-    "地理編碼失敗 新北市貢寮區福隆里東興街102號：HTTP Error 503: first byte timeout"
-  ],
+  "new_videos": 4,
+  "new_posts": 13,
+  "new_places": 11,
+  "skipped": 6,
+  "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
       "contents": 8,
@@ -82,16 +80,16 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12163,
-      "latest": "2026-12-15"
+      "contents": 12174,
+      "latest": "2026-12-16"
     },
     "劉先生出一張嘴": {
       "contents": 129,
       "latest": "2026-12-07"
     },
     "PEKO の Simple Life": {
-      "contents": 3600,
-      "latest": "2026-12-14"
+      "contents": 3601,
+      "latest": "2026-12-16"
     },
     "陳小可的吃喝玩樂": {
       "contents": 6271,
@@ -154,8 +152,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 239,
-      "latest": "2026-12-15"
+      "contents": 253,
+      "latest": "2026-12-16"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -166,11 +164,11 @@
       "latest": "2026-12-15"
     },
     "Nash，神之領域": {
-      "contents": 6630,
-      "latest": "2026-12-15"
+      "contents": 6633,
+      "latest": "2026-12-16"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4235,
+      "contents": 4237,
       "latest": "2026-12-15"
     },
     "大食女 in Wonderland": {
@@ -190,8 +188,8 @@
       "latest": "2026-12-15"
     },
     "冠軍媽咪二個寶": {
-      "contents": 400,
-      "latest": "2026-12-15"
+      "contents": 401,
+      "latest": "2026-12-16"
     },
     "Yuki's Life": {
       "contents": 3049,
@@ -202,8 +200,8 @@
       "latest": "2026-12-08"
     },
     "朱寶妮美食隨筆": {
-      "contents": 626,
-      "latest": "2026-11-24"
+      "contents": 627,
+      "latest": "2026-12-16"
     }
   },
   "github_blocked_detected": [],
@@ -211,6 +209,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 7989,
+  "geo_pending": 7301,
   "tgos_used": 0
 }
