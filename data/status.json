@@ -1,11 +1,13 @@
 {
-  "run_at": "2026-12-16T09:01:31+00:00",
+  "run_at": "2026-12-17T01:12:41+00:00",
   "runner": "github",
-  "new_videos": 4,
+  "new_videos": 1,
   "new_posts": 13,
-  "new_places": 11,
-  "skipped": 6,
-  "errors": [],
+  "new_places": 3,
+  "skipped": 5,
+  "errors": [
+    "陳小可的吃喝玩樂：RSS / sitemap 讀取失敗 The read operation timed out"
+  ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
       "contents": 8,
@@ -24,8 +26,8 @@
       "latest": "2026-02-20"
     },
     "A/DA阿達": {
-      "contents": 38,
-      "latest": "2026-11-25"
+      "contents": 39,
+      "latest": "2026-12-16"
     },
     "波妞食境秀": {
       "contents": 1294,
@@ -40,8 +42,8 @@
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3508,
-      "latest": "2026-12-11"
+      "contents": 3510,
+      "latest": "2026-12-16"
     },
     "Jason's Life": {
       "contents": 1498,
@@ -80,7 +82,7 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12174,
+      "contents": 12185,
       "latest": "2026-12-16"
     },
     "劉先生出一張嘴": {
@@ -164,8 +166,8 @@
       "latest": "2026-12-15"
     },
     "Nash，神之領域": {
-      "contents": 6633,
-      "latest": "2026-12-16"
+      "contents": 6637,
+      "latest": "2026-12-17"
     },
     "布雷克的出走旅行視界": {
       "contents": 4237,
@@ -184,11 +186,11 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 912,
-      "latest": "2026-12-15"
+      "contents": 913,
+      "latest": "2026-12-16"
     },
     "冠軍媽咪二個寶": {
-      "contents": 401,
+      "contents": 402,
       "latest": "2026-12-16"
     },
     "Yuki's Life": {
@@ -209,6 +211,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 7301,
+  "geo_pending": 6629,
   "tgos_used": 0
 }
