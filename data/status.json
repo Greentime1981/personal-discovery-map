@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-17T23:14:50+00:00",
+  "run_at": "2026-12-18T23:13:40+00:00",
   "runner": "github",
-  "new_videos": 5,
-  "new_posts": 30,
-  "new_places": 21,
-  "skipped": 28,
+  "new_videos": 3,
+  "new_posts": 24,
+  "new_places": 15,
+  "skipped": 25,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -32,24 +32,24 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2694,
-      "latest": "2026-12-17"
+      "contents": 2695,
+      "latest": "2026-12-18"
     },
     "丹尼旅遊食記": {
       "contents": 1,
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3511,
-      "latest": "2026-12-17"
+      "contents": 3512,
+      "latest": "2026-12-18"
     },
     "Jason's Life": {
-      "contents": 1498,
-      "latest": "2026-12-03"
+      "contents": 1499,
+      "latest": "2026-12-18"
     },
     "跟著領隊sky玩": {
-      "contents": 7131,
-      "latest": "2026-12-11"
+      "contents": 7132,
+      "latest": "2026-12-18"
     },
     "Mimi韓の旅遊指南": {
       "contents": 16,
@@ -80,12 +80,12 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12196,
-      "latest": "2026-12-17"
+      "contents": 12202,
+      "latest": "2026-12-18"
     },
     "劉先生出一張嘴": {
-      "contents": 129,
-      "latest": "2026-12-07"
+      "contents": 130,
+      "latest": "2026-12-18"
     },
     "PEKO の Simple Life": {
       "contents": 3601,
@@ -144,16 +144,16 @@
       "latest": "2026-12-12"
     },
     "黑糖兄妹食樂主義": {
-      "contents": 478,
-      "latest": "2026-09-27"
+      "contents": 481,
+      "latest": "2026-12-18"
     },
     "剎有其食": {
       "contents": 11,
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 268,
-      "latest": "2026-12-17"
+      "contents": 283,
+      "latest": "2026-12-18"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +164,12 @@
       "latest": "2026-12-15"
     },
     "Nash，神之領域": {
-      "contents": 6640,
-      "latest": "2026-12-17"
+      "contents": 6645,
+      "latest": "2026-12-18"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4239,
-      "latest": "2026-12-17"
+      "contents": 4240,
+      "latest": "2026-12-18"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -184,8 +184,8 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 915,
-      "latest": "2026-12-17"
+      "contents": 925,
+      "latest": "2026-12-18"
     },
     "冠軍媽咪二個寶": {
       "contents": 402,
@@ -209,6 +209,6 @@
   "history_remaining": 0,
   "geo_used": 800,
   "geo_deferred": 0,
-  "geo_pending": 5957,
+  "geo_pending": 5275,
   "tgos_used": 0
 }
