@@ -14,6 +14,7 @@
 import argparse
 import hashlib
 import html
+import http.client
 import json
 import math
 import os
@@ -61,6 +62,43 @@ def save(p: Path, obj):
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text(text + "\n", encoding="utf-8")
     tmp.replace(p)  # 先寫暫存檔再取代：中途被中斷也不會留下壞掉的檔案
+
+
+RETRYABLE_HTTP_CODES = {502, 503, 504}  # 上游暫時性錯誤；404/403/429 等不重試
+RETRY_BACKOFF = (2, 5)  # 第 1、2 次重試前的等待秒數
+
+
+def _is_transient_http_error(e: Exception) -> bool:
+    """只把「等一下可能就好」的失敗視為可重試：逾時、連線中斷、502/503/504。"""
+    if isinstance(e, urllib.error.HTTPError):  # HTTPError 是 URLError 的子類，要先判
+        return e.code in RETRYABLE_HTTP_CODES
+    if isinstance(e, urllib.error.URLError):
+        reason = e.reason
+        return isinstance(reason, (TimeoutError, ConnectionError, OSError)) or "timed out" in str(reason).lower()
+    return isinstance(e, (TimeoutError, ConnectionError, http.client.RemoteDisconnected, http.client.IncompleteRead))
+
+
+def http_get_bytes(url: str, headers=None, timeout: int = 30, attempts: int = 3, sleep=None) -> bytes:
+    """GET 並回傳原始 bytes。暫時性失敗（逾時、連線中斷、502/503/504）自動重試，
+    最多 attempts 次（含第一次）；其他錯誤（404、403 等）立刻拋出，不重試。
+    讀取內容也在重試範圍內：下載到一半逾時同樣會重抓。"""
+    sleep = sleep or time.sleep
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            if attempt + 1 >= attempts or not _is_transient_http_error(e):
+                raise
+            delay = RETRY_BACKOFF[min(attempt, len(RETRY_BACKOFF) - 1)]
+            if isinstance(e, urllib.error.HTTPError) and e.headers:
+                try:
+                    delay = max(delay, min(int(e.headers.get("Retry-After")), 15))
+                except (TypeError, ValueError):
+                    pass  # Retry-After 不是秒數格式就用預設等待
+            sleep(delay)
+    raise AssertionError("unreachable")  # attempts >= 1 時迴圈內必定 return 或 raise
 
 
 def http_json(url: str, headers=None):
@@ -147,9 +185,7 @@ def parse_xml(data: bytes):
 
 def fetch_feed(url: str) -> list[dict]:
     """讀 RSS。只在記憶體中解析文字找地址，不儲存全文與圖片。"""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        root = parse_xml(r.read())
+    root = parse_xml(http_get_bytes(url))
     out = []
     for it in root.findall("./channel/item"):
         enc = it.find("{http://purl.org/rss/1.0/modules/content/}encoded")
@@ -174,9 +210,7 @@ def allowed_by_robots(url: str) -> bool:
         # 自己用本程式的 User-Agent 讀 robots.txt（內建 read() 用預設 UA 常被擋成 403）
         rp = urllib.robotparser.RobotFileParser(origin + "/robots.txt")
         try:
-            req = urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                rp.parse(r.read().decode("utf-8", "ignore").splitlines())
+            rp.parse(http_get_bytes(origin + "/robots.txt", attempts=2).decode("utf-8", "ignore").splitlines())
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
                 rp.disallow_all = True  # 明確拒絕 → 不讀
@@ -190,9 +224,7 @@ def allowed_by_robots(url: str) -> bool:
 
 def fetch_article_meta(url: str) -> tuple[str, str, str]:
     """讀一次文章頁面，只在記憶體中取文字找店名地址，不儲存全文與照片。回傳 (標題, 文字, 發布日期)。"""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        page = r.read().decode("utf-8", "ignore")
+    page = http_get_bytes(url, attempts=2).decode("utf-8", "ignore")
     t = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
     title = html.unescape(t.group(1)).strip() if t else ""
     title = re.split(r"\s+[|｜\-–—]\s+[^|｜]*$", title)[0]  # 去掉「 - 網站名稱」
@@ -211,8 +243,8 @@ SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
 def _get(url: str) -> bytes:
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
-        return r.read()
+    # 探索 sitemap 時會試多個候選網址，重試上限壓低，避免不存在的候選拖慢整輪
+    return http_get_bytes(url, attempts=2)
 
 
 def discover_all_posts(site: str) -> list[str]:
@@ -260,9 +292,7 @@ def discover_all_posts(site: str) -> list[str]:
 
 def fetch_sitemap(url: str) -> list[dict]:
     """部落格關閉 RSS 時，改從文章 sitemap 取得最新文章連結（標題在讀文章時取得）。"""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        root = parse_xml(r.read())
+    root = parse_xml(http_get_bytes(url))
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     rows = [(u.findtext(ns + "lastmod") or "", u.findtext(ns + "loc") or "") for u in root.findall(ns + "url")]
     rows = sorted([r for r in rows if r[1]], reverse=True)[:SITEMAP_LIMIT]

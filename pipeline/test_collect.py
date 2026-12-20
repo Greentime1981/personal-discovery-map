@@ -1,7 +1,23 @@
 """cd pipeline && python -m unittest test_collect.py"""
 import unittest
+import urllib.error
+from unittest.mock import patch
 
-from collect import merge_duplicates, parse_xml
+from collect import fetch_feed, http_get_bytes, merge_duplicates, parse_xml
+
+
+class FakeResponse:
+    def __init__(self, data: bytes):
+        self._data = data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return self._data
 
 
 def place(pid, name, lat, lng, sources=(), created="2026-01-01", address=""):
@@ -52,6 +68,50 @@ class ParseXml(unittest.TestCase):
     def test_repairs_stray_less_than(self):
         root = parse_xml("<rss><channel><title>價格 < 100</title></channel></rss>".encode())
         self.assertEqual(root.findtext("./channel/title"), "價格 < 100")
+
+
+class HttpGetBytesRetry(unittest.TestCase):
+    def test_retries_timeout_then_succeeds(self):
+        sleeps = []
+        with patch("urllib.request.urlopen",
+                   side_effect=[urllib.error.URLError(TimeoutError("timed out")), FakeResponse(b"ok")]) as m:
+            self.assertEqual(http_get_bytes("https://example.com/feed", sleep=sleeps.append), b"ok")
+        self.assertEqual(m.call_count, 2)
+        self.assertEqual(sleeps, [2])
+
+    def test_retries_503_and_respects_retry_after(self):
+        sleeps = []
+        err = urllib.error.HTTPError("https://example.com/feed", 503, "busy", {"Retry-After": "7"}, None)
+        with patch("urllib.request.urlopen", side_effect=[err, FakeResponse(b"ok")]) as m:
+            self.assertEqual(http_get_bytes("https://example.com/feed", sleep=sleeps.append), b"ok")
+        self.assertEqual(m.call_count, 2)
+        self.assertEqual(sleeps, [7])
+
+    def test_does_not_retry_404(self):
+        err = urllib.error.HTTPError("https://example.com/feed", 404, "gone", {}, None)
+        with patch("urllib.request.urlopen", side_effect=err) as m:
+            with self.assertRaises(urllib.error.HTTPError):
+                http_get_bytes("https://example.com/feed", sleep=lambda s: None)
+        self.assertEqual(m.call_count, 1)
+
+    def test_gives_up_after_attempts(self):
+        sleeps = []
+        with patch("urllib.request.urlopen",
+                   side_effect=urllib.error.URLError(TimeoutError("timed out"))) as m:
+            with self.assertRaises(urllib.error.URLError):
+                http_get_bytes("https://example.com/feed", sleep=sleeps.append)
+        self.assertEqual(m.call_count, 3)
+        self.assertEqual(sleeps, [2, 5])
+
+    def test_fetch_feed_survives_one_timeout(self):
+        rss = (b"<rss><channel><item><title>\xe6\xb8\xac\xe8\xa9\xa6</title>"
+               b"<link>https://example.com/a</link><description>x</description></item></channel></rss>")
+        with patch("urllib.request.urlopen",
+                   side_effect=[urllib.error.URLError(TimeoutError("timed out")), FakeResponse(rss)]):
+            with patch("collect.time.sleep", lambda s: None):
+                items = fetch_feed("https://example.com/feed")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["link"], "https://example.com/a")
 
 
 if __name__ == "__main__":
