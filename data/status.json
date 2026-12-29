@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-27T23:22:57+00:00",
+  "run_at": "2026-12-29T02:41:42+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 34,
-  "new_places": 14,
-  "skipped": 22,
+  "new_videos": 1,
+  "new_posts": 30,
+  "new_places": 19,
+  "skipped": 23,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -32,16 +32,16 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2697,
-      "latest": "2026-12-22"
+      "contents": 2698,
+      "latest": "2026-12-28"
     },
     "丹尼旅遊食記": {
       "contents": 1,
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3514,
-      "latest": "2026-12-25"
+      "contents": 3516,
+      "latest": "2026-12-28"
     },
     "Jason's Life": {
       "contents": 1499,
@@ -80,8 +80,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12318,
-      "latest": "2026-12-27"
+      "contents": 12338,
+      "latest": "2026-12-29"
     },
     "劉先生出一張嘴": {
       "contents": 130,
@@ -92,8 +92,8 @@
       "latest": "2026-12-26"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6332,
-      "latest": "2026-12-27"
+      "contents": 6368,
+      "latest": "2026-12-28"
     },
     "瑋瑋＊美食萬歲": {
       "contents": 3482,
@@ -144,16 +144,16 @@
       "latest": "2026-12-19"
     },
     "黑糖兄妹食樂主義": {
-      "contents": 481,
-      "latest": "2026-12-18"
+      "contents": 483,
+      "latest": "2026-12-28"
     },
     "剎有其食": {
       "contents": 11,
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 390,
-      "latest": "2026-12-27"
+      "contents": 410,
+      "latest": "2026-12-28"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +164,12 @@
       "latest": "2026-12-25"
     },
     "Nash，神之領域": {
-      "contents": 6968,
-      "latest": "2026-12-26"
+      "contents": 6970,
+      "latest": "2026-12-29"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4346,
-      "latest": "2026-12-27"
+      "contents": 4348,
+      "latest": "2026-12-29"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -207,7 +207,7 @@
   "github_blocked_detected": [],
   "history_posts": 0,
   "history_remaining": 0,
-  "geo_used": 31,
+  "geo_used": 17,
   "geo_deferred": 0,
   "geo_pending": 916,
   "tgos_used": 0
