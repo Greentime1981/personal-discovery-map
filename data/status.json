@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-30T00:59:35+00:00",
+  "run_at": "2026-12-31T00:43:46+00:00",
   "runner": "github",
-  "new_videos": 4,
-  "new_posts": 39,
-  "new_places": 19,
-  "skipped": 19,
+  "new_videos": 7,
+  "new_posts": 33,
+  "new_places": 26,
+  "skipped": 31,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -24,24 +24,24 @@
       "latest": "2026-02-20"
     },
     "A/DA阿達": {
-      "contents": 40,
-      "latest": "2026-12-23"
+      "contents": 41,
+      "latest": "2026-12-30"
     },
     "波妞食境秀": {
       "contents": 1294,
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2698,
-      "latest": "2026-12-28"
+      "contents": 2702,
+      "latest": "2026-12-30"
     },
     "丹尼旅遊食記": {
       "contents": 1,
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3517,
-      "latest": "2026-12-29"
+      "contents": 3518,
+      "latest": "2026-12-30"
     },
     "Jason's Life": {
       "contents": 1499,
@@ -80,8 +80,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12357,
-      "latest": "2026-12-29"
+      "contents": 12373,
+      "latest": "2026-12-30"
     },
     "劉先生出一張嘴": {
       "contents": 130,
@@ -92,8 +92,8 @@
       "latest": "2026-12-29"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6416,
-      "latest": "2026-12-29"
+      "contents": 6417,
+      "latest": "2026-12-30"
     },
     "瑋瑋＊美食萬歲": {
       "contents": 3482,
@@ -152,8 +152,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 428,
-      "latest": "2026-12-29"
+      "contents": 460,
+      "latest": "2026-12-31"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +164,12 @@
       "latest": "2026-12-25"
     },
     "Nash，神之領域": {
-      "contents": 6975,
-      "latest": "2026-12-29"
+      "contents": 6979,
+      "latest": "2026-12-30"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4404,
-      "latest": "2026-12-30"
+      "contents": 4443,
+      "latest": "2026-12-31"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -184,8 +184,8 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 945,
-      "latest": "2026-12-27"
+      "contents": 960,
+      "latest": "2026-12-30"
     },
     "冠軍媽咪二個寶": {
       "contents": 402,
@@ -207,7 +207,7 @@
   "github_blocked_detected": [],
   "history_posts": 0,
   "history_remaining": 0,
-  "geo_used": 49,
+  "geo_used": 32,
   "geo_deferred": 0,
   "geo_pending": 916,
   "tgos_used": 0
