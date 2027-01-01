@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-31T00:43:46+00:00",
+  "run_at": "2027-01-01T01:00:09+00:00",
   "runner": "github",
-  "new_videos": 7,
-  "new_posts": 33,
-  "new_places": 26,
-  "skipped": 31,
+  "new_videos": 2,
+  "new_posts": 32,
+  "new_places": 7,
+  "skipped": 17,
   "errors": [],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
@@ -40,16 +40,16 @@
       "latest": "2026-10-23"
     },
     "大口老師的走跳學堂": {
-      "contents": 3518,
-      "latest": "2026-12-30"
+      "contents": 3520,
+      "latest": "2026-12-31"
     },
     "Jason's Life": {
       "contents": 1499,
       "latest": "2026-12-18"
     },
     "跟著領隊sky玩": {
-      "contents": 7138,
-      "latest": "2026-12-27"
+      "contents": 7139,
+      "latest": "2026-12-31"
     },
     "Mimi韓の旅遊指南": {
       "contents": 16,
@@ -80,8 +80,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12373,
-      "latest": "2026-12-30"
+      "contents": 12390,
+      "latest": "2026-12-31"
     },
     "劉先生出一張嘴": {
       "contents": 130,
@@ -92,12 +92,12 @@
       "latest": "2026-12-29"
     },
     "陳小可的吃喝玩樂": {
-      "contents": 6417,
-      "latest": "2026-12-30"
+      "contents": 6419,
+      "latest": "2026-12-31"
     },
     "瑋瑋＊美食萬歲": {
-      "contents": 3482,
-      "latest": "2026-12-25"
+      "contents": 3520,
+      "latest": "2026-12-31"
     },
     "霸子。食樂拼圖": {
       "contents": 5,
@@ -164,11 +164,11 @@
       "latest": "2026-12-25"
     },
     "Nash，神之領域": {
-      "contents": 6979,
-      "latest": "2026-12-30"
+      "contents": 6983,
+      "latest": "2026-12-31"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4443,
+      "contents": 4452,
       "latest": "2026-12-31"
     },
     "大食女 in Wonderland": {
@@ -184,8 +184,8 @@
       "latest": "2026-11-15"
     },
     "Alina 愛琳娜": {
-      "contents": 960,
-      "latest": "2026-12-30"
+      "contents": 981,
+      "latest": "2026-12-31"
     },
     "冠軍媽咪二個寶": {
       "contents": 402,
@@ -207,7 +207,7 @@
   "github_blocked_detected": [],
   "history_posts": 0,
   "history_remaining": 0,
-  "geo_used": 32,
+  "geo_used": 25,
   "geo_deferred": 0,
   "geo_pending": 916,
   "tgos_used": 0
