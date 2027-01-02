@@ -1,11 +1,14 @@
 {
-  "run_at": "2027-01-01T01:00:09+00:00",
+  "run_at": "2027-01-02T00:58:23+00:00",
   "runner": "github",
-  "new_videos": 2,
-  "new_posts": 32,
-  "new_places": 7,
-  "skipped": 17,
-  "errors": [],
+  "new_videos": 3,
+  "new_posts": 20,
+  "new_places": 16,
+  "skipped": 18,
+  "errors": [
+    "跟著領隊sky玩：RSS / sitemap 讀取失敗 HTTP Error 502: Bad Gateway",
+    "陳小可的吃喝玩樂：RSS / sitemap 讀取失敗 The read operation timed out"
+  ],
   "by_source": {
     "港仔張啟樂的臺灣生活": {
       "contents": 9,
@@ -32,8 +35,8 @@
       "latest": "2026-11-26"
     },
     "猴屁的異想世界": {
-      "contents": 2702,
-      "latest": "2026-12-30"
+      "contents": 2703,
+      "latest": "2027-01-01"
     },
     "丹尼旅遊食記": {
       "contents": 1,
@@ -80,8 +83,8 @@
       "latest": "2026-11-01"
     },
     "小兔小安*旅遊札記": {
-      "contents": 12390,
-      "latest": "2026-12-31"
+      "contents": 12404,
+      "latest": "2027-01-02"
     },
     "劉先生出一張嘴": {
       "contents": 130,
@@ -96,8 +99,8 @@
       "latest": "2026-12-31"
     },
     "瑋瑋＊美食萬歲": {
-      "contents": 3520,
-      "latest": "2026-12-31"
+      "contents": 3521,
+      "latest": "2027-01-01"
     },
     "霸子。食樂拼圖": {
       "contents": 5,
@@ -152,8 +155,8 @@
       "latest": "2026-11-13"
     },
     "食神鬍子哥（鬍子哥美食指南）": {
-      "contents": 460,
-      "latest": "2026-12-31"
+      "contents": 479,
+      "latest": "2027-01-01"
     },
     "1000cc美食頻道": {
       "contents": 28,
@@ -164,12 +167,12 @@
       "latest": "2026-12-25"
     },
     "Nash，神之領域": {
-      "contents": 6983,
-      "latest": "2026-12-31"
+      "contents": 6986,
+      "latest": "2027-01-01"
     },
     "布雷克的出走旅行視界": {
-      "contents": 4452,
-      "latest": "2026-12-31"
+      "contents": 4512,
+      "latest": "2027-01-01"
     },
     "大食女 in Wonderland": {
       "contents": 3,
@@ -207,7 +210,7 @@
   "github_blocked_detected": [],
   "history_posts": 0,
   "history_remaining": 0,
-  "geo_used": 25,
+  "geo_used": 28,
   "geo_deferred": 0,
   "geo_pending": 916,
   "tgos_used": 0
